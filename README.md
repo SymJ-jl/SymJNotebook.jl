@@ -6,10 +6,12 @@ and [BonitoBook](https://github.com/SimonDanisch/BonitoBook.jl).
 
 **https://symj-jl.github.io/SymJNotebook.jl/** (experimental)
 
-The first cell loads SymJ, [SymJOSR](https://github.com/SymJ-jl/SymJOSR.jl) (whose
-`integrate` gives antiderivatives), Latexify (results shown as mathematics), Roots, QuadGK,
-CalculusWithJulia and Trazo; the cells after it are yours. Nothing is installed and no
-server runs Julia: the first visit downloads about 300 MB, and Julia starts in a few seconds.
+The first cell loads SymJ, [SymJIntegrate](https://github.com/SymJ-jl/SymJIntegrate.jl)
+(integration, with [RischIntegrate](https://github.com/SymJ-jl/RischIntegrate.jl) and
+[SymJOSR](https://github.com/SymJ-jl/SymJOSR.jl)), Trazo for plotting, and Latexify
+(results shown as mathematics); the cells after it are yours. Nothing is installed and no
+server runs Julia: the first visit downloads a few hundred MB, and Julia starts in a few
+seconds.
 
 Browsers: Chrome or Edge 137 or newer. Firefox and Safari cannot run it yet (it needs
 64-bit WebAssembly memory and JavaScript Promise Integration).
