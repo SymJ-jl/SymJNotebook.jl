@@ -1,0 +1,49 @@
+name: Publish the notebook
+
+# Deploys the page built with Whisk (the asset site.tar.gz of the release `site`) to
+# GitHub Pages. Run by hand after a new build is uploaded:
+#
+#     gh release upload site site.tar.gz --clobber --repo SymJ-jl/SymJNotebook.jl
+#     gh workflow run pages.yml --repo SymJ-jl/SymJNotebook.jl
+#
+# A deployment replaces the whole site; the artifact it is made from is kept one day.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download the built page
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download site --repo "$GITHUB_REPOSITORY" --pattern site.tar.gz --dir "$RUNNER_TEMP"
+          mkdir site
+          tar -xzf "$RUNNER_TEMP/site.tar.gz" -C site
+          test -s site/index.html
+          du -sh site
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+          retention-days: 1
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
